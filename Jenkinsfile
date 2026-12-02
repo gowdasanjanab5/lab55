@@ -4,10 +4,10 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'sanjana57/lab55'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
+        PATH+DOCKER = 'C:\\Users\\geeth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'main',
@@ -55,4 +55,3 @@ pipeline {
         }
     }
 }
-

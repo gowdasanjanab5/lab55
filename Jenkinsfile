@@ -4,7 +4,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'sanjana57/lab55'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
-        PATH+DOCKER = 'C:\\Users\\geeth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        DOCKER_EXE = 'C:\\Users\\geeth\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
     }
 
     stages {
@@ -24,7 +24,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t %DOCKER_IMAGE%:latest .'
+                bat '"%DOCKER_EXE%" build -t %DOCKER_IMAGE%:latest .'
             }
         }
 
@@ -37,9 +37,9 @@ pipeline {
                         passwordVariable: 'DOCKER_PASS'
                     )
                 ]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push %DOCKER_IMAGE%:latest'
-                    bat 'docker logout'
+                    bat '"%DOCKER_EXE%" login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat '"%DOCKER_EXE%" push %DOCKER_IMAGE%:latest'
+                    bat '"%DOCKER_EXE%" logout'
                 }
             }
         }
